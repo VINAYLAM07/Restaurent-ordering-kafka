@@ -15,7 +15,7 @@ public class OrderProducer {
     }
 
     public void sendOrder(Order order){
-        kafkaTempalte.send("orders", order);
+        kafkaTempalte.send("orders", String.valueOf(order.getOrderId()).toString(),order);
         System.out.println("Order Sent : "+ order);
     }
 }
